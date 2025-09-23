@@ -55,10 +55,10 @@ class delete_ws_logs extends \core\task\scheduled_task {
         }
         $wsusers = explode(',', $wsusers);
         $validusers = helper::get_wsusers_menu();
-        foreach ($wsusers as $userid) {
+        foreach ($wsusers as $key => $userid) {
             // We're restricting to only valid selected users.
             if (!isset($validusers[$userid])) {
-                unset($wsusers[$userid]);
+                unset($wsusers[$key]);
             }
         }
         if (count($wsusers) == 0) {
